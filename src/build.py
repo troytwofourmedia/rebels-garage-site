@@ -192,7 +192,7 @@ def foot():
 <div><h4>Services</h4><ul>{svc}</ul></div>
 <div><h4>Shop</h4><ul><li><a href="/gallery">Our Work</a></li><li><a href="/about">About</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
 <div><h4>Visit</h4><ul class="contact-list"><li>{ic("pin")}<a href="{MAPS}" rel="noopener">{STREET}, {UNIT}<br>{CITY}</a></li><li>{ic("phone")}<a href="tel:{PHONE_T}">{PHONE}</a></li><li>{ic("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li></ul>{hours_list()}</div>
-</div><div class="wrap legal"><span>&copy; 2026 {NAME}. Las Vegas, Nevada.</span><span>Website by <a href="https://twofourstudio.com" rel="noopener">Two Four Studio</a>, a <a href="https://www.twofourmedia.com" rel="noopener">Two Four Media</a> company</span></div></footer>
+</div><div class="wrap legal"><span>&copy; 2026 {NAME}. Las Vegas, Nevada. &middot; <a href="/privacy-policy">Privacy Policy</a></span><span>Website by <a href="https://twofourstudio.com" rel="noopener">Two Four Studio</a>, a <a href="https://www.twofourmedia.com" rel="noopener">Two Four Media</a> company</span></div></footer>
 <div class="mbar"><a href="tel:{PHONE_T}">{ic("phone")}Call</a><a class="mbar-red" href="/contact#quote">Free Estimate</a></div>
 <script src="/site.js"></script></body></html>'''
 
@@ -468,6 +468,8 @@ def pages(posts):
                  phero('Blog', 'From the shop', 'Body shop tips &amp; news.', 'Straight answers about collision repair, paint, dents and keeping your vehicle looking right in the desert.', 'blog', ctas=False)
                  + '<section><div class="wrap grid3">' + ''.join(post_card(p) for p in posts) + '</div></section>' + cta_band())
 
+    P['privacy-policy'] = ('Privacy Policy | The Rebels Garage', 'Privacy policy and website terms for The Rebels Garage in Las Vegas, NV.',
+                           phero('Privacy policy', 'Legal', 'Privacy policy', 'How we handle your information, plus the terms for using this website.', ctas=False) + open(os.path.join(ROOT, 'content', 'privacy-policy.html'), encoding='utf-8').read())
     P['404'] = ('Page not found | The Rebels Garage', 'This page could not be found.',
                 phero('Not found', '404', 'Took a wrong turn.', 'That page does not exist. Head home or give the shop a call.'), {'noindex': True})
     return P
