@@ -1,0 +1,25 @@
+# Puts dated blog posts online on their day. Commits only when a post has come due.
+name: Publish scheduled posts
+on:
+  schedule:
+    - cron: '23 16 * * *'   # daily, 8:23 am Pacific in winter
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['content/posts/**', '.github/workflows/publish.yml']
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/live_posts.py
+      - run: |
+          git add content/live-posts.txt
+          git diff --cached --quiet && { echo "Nothing new today"; exit 0; }
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git commit -m "Publish scheduled blog posts"
+          git push
