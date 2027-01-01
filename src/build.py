@@ -128,7 +128,7 @@ def head(title, desc, path, image='', og_type='website', extra='', noindex=False
     canon = f'{SITE}/{path}'.rstrip('/') if path else SITE
     img = SITE + (image or variant(PHOTO['hero'], 1200, 630))
     robots = '<meta name="robots" content="noindex">' if noindex else ''
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>if(location.hostname.replace("www.","")==="therebelsgarage.com"){{window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());gtag("config","G-3R577CL1T8");addEventListener("load",function(){{var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-3R577CL1T8";document.head.appendChild(s)}})}}</script>
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="{og_type}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{img}">{robots}
 <meta name="theme-color" content="#070707"><link rel="icon" href="/media/favicon.png"><link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
