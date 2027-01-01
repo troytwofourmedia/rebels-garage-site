@@ -1,6 +1,5 @@
 import type React from "react"
 import "@/app/globals.css"
-import Script from "next/script"
 import { Inter } from "next/font/google"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -21,9 +20,6 @@ export default function RootLayout({
     <html lang="en" className="bg-background">
       <body className={inter.className}>
         {children}
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`if(location.hostname.replace("www.","")==="therebelsgarage.com"){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-3R577CL1T8");var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-3R577CL1T8";document.head.appendChild(s)}`}
-        </Script>
       </body>
     </html>
   )
